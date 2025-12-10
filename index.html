@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cassie Bezick</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/8e56ddc90d.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "zMcVERdMmHwa2Ra_r",
+      });
+   })();
+</script>
+  </head>
+  <body>
+    <section id="landing-page" onmousemove="moveBackground(event)">
+      <nav>
+        <figure>
+          <img
+            id="personal-logo"
+            src="./assets/cassielogo.svg"
+            alt="personallogo"
+          />
+        </figure>
+        <ul class="nav__link--list">
+          <li class="nav__link" onclick="toggleModal()">
+            <a
+              href="#"
+              class="nav__link--anchor link__hover-effect link__hover-effect--black"
+              >About</a
+            >
+          </li>
+          <li class="nav__link">
+            <a
+              href="#projects"
+              class="nav__link--anchor link__hover-effect link__hover-effect--black"
+              >Projects</a
+            >
+          </li>
+          <li class="nav__link" onclick="toggleModal()">
+            <a
+              href="#"
+              class="nav__link--anchor link__hover-effect link__hover-effect--black"
+              >Contact</a
+            >
+          </li>
+          <li class="nav__link click" onclick="toggleContrast()">
+            <a
+              href="#"
+              class="nav__link--anchor link__hover-effect link__hover-effect--black">
+              <i class="fa-solid fa-circle-half-stroke"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <header class="header">
+        <div class="header__content">
+          <h1 class="title">Hey</h1>
+          <h1 class="title teal title__secondary">I'm Cassie.</h1>
+          <p class="header__para">
+            I'm an ambitious junior
+            <b class="teal">Frontend Software Engineer</b> with a solid
+            foundation in HTML, CSS, and JavaScript. I possess strong
+            interpersonal skills and am eager to kickstart a career creating
+            modern, user-friendly interfaces.
+            <br />
+            Here's a bit more <b class="teal click" onclick="toggleModal()">about me</b>.
+          </p>
+          <div class="social__list">
+            <a
+              href="https://www.linkedin.com/in/cassandra-bezick/"
+              target="_blank"
+              class="social__link click"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a
+              href="https://github.com/cassiebezick"
+              target="_blank"
+              class="social__link click">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a
+              href="./assets/CBworkingresume.pdf"
+              target="_blank"
+              class="social__link click">
+              <i class="fa-solid fa-file-pdf"></i>
+            </a>
+          </div>
+        </div>
+      </header>
+      <a href="#">
+      <button class="mail__btn click" onclick="toggleModal()">
+        <i class="fa-solid fa-envelope"></i>
+      </button>
+      </a>
+      <a href="#projects" class="scroll">
+        <div class="scroll__icon click"></div>
+      </a>
+      <div class="modal">
+        <div class="modal__half modal__about">
+          <h3 class="modal__title modal__title--about">
+            Here's a bit about me.
+          </h3>
+          <h4 class="modal__sub-title modal__sub-title--about">
+            Frontend Software Engineer
+          </h4>
+          <p class="modal__para">
+            I'm an ambitious and adaptable junior
+            <b class="teal">frontend engineer</b> with a strong foundation in
+            <b class="teal">HTML</b>, <b class="teal">CSS</b>, and
+            <b class="teal"> JavaScript</b>. I possess strong interpersonal
+            skills and have a passion for frontend development, with a portfolio
+            that includes a responsive e-commerce site.
+            <br />
+            <br />
+            I'm eager to kickstart a career and contribute to the success of a
+            forward-thinking organization by creating
+            <b class="teal">user-friendly interfaces</b>.
+          </p>
+          <br />
+          <div class="modal__languages">
+            <figure class="modal__language">
+              <span class="orange">
+                <i class="fa-brands fa-html5 modal__language--img"></i>
+              </span>
+              <span class="language__name">HTML</span>
+            </figure>
+            <figure class="modal__language">
+              <span class="blue">
+                <i class="fa-brands fa-css3-alt modal__language--img"></i>
+              </span>
+              <span class="language__name">CSS</span>
+            </figure>
+            <figure class="modal__language">
+              <span class="yellow">
+                <i class="fa-brands fa-js modal__language--img"></i>
+              </span>
+              <span class="language__name">JavaScript</span>
+            </figure>
+            <figure class="modal__language">
+              <span class="cyan">
+                <i class="fa-brands fa-react modal__language--img"></i>
+              </span>
+              <span class="language__name">React</span>
+            </figure>
+          </div>
+        </div>
+        <div class="modal__half modal__contact">
+          <i class="fa-solid fa-x modal__exit click" onclick="toggleModal()"></i>
+            <h3 class="modal__title modal__title--contact"> Let's Connect!</h3>
+            <h4 class="modal__sub-title modal__sub-title--contact">I'm currently open to new opportunities.</h4>
+            <form id="contact__form" onsubmit="contact(event)">
+                <div class="form__item">
+                    <label class="form__item--label">Name</label>
+                    <input class="input" name="user_name" type="text" required>
+                </div>
+                <div class="form__item">
+                    <label class="form__item--label">Email</label>
+                    <input class="input" name="user_email" type="email" required>
+                </div>
+                <div class="form__item">
+                    <label class="form__item--label">Message</label>
+                    <textarea class="input" name="message" type="text" required></textarea>
+                </div>
+                <button id="contact__submit" class="form__submit">Send it my way</button>
+            </form>
+            <div class="modal__overlay modal__overlay--loading">
+               <i class="fa-solid fa-spinner modal__spinner"></i>
+            </div>
+            <div class="modal__overlay modal__overlay--success">
+                Thanks for your message, I look forward to speaking with you soon!
+            </div>
+          </div>
+      </div>
+      <img src="./assets/tealdots.svg" class="shape shape--0" height=130>
+      <img src="./assets/golddots.svg" class="shape shape--1" height=130>
+      <img src="./assets/purpledots.svg" class="shape shape--2" height=130>
+      <img src="./assets/purpledots.svg" class="shape shape--3" height=130>
+      <img src="./assets/tealdots.svg" class="shape shape--4" height=130>
+      <img src="./assets/tealdots.svg" class="shape shape--5" height=130>
+      <img src="./assets/purpledots.svg" class="shape shape--6" height=130>
+      <img src="./assets/tealdots.svg" class="shape shape--7" height=130>
+      <img src="./assets/golddots.svg" class="shape shape--8" height=130>           
+    </section>
+    <section id="projects">
+      <div class="container">
+        <div class="row">
+          <h1 class="section__title">
+            Here are some of my <span class="teal">projects</span>
+          </h1>
+          <ul class="project__list">
+            <li class="project__list">
+              <div class="project__wrapper">
+                <img
+                  src="./assets/blinker mockup.png"
+                  class="project__img"
+                  alt="project1"
+                />
+                <div class="project__wrapper--bg"></div>
+                <div class="project__description">
+                  <h3 class="project__description--title">
+                    Example Project One
+                  </h3>
+                  <h4 class="project__description--sub-title">
+                    HTML, CSS, JavaScript, Vue, Vuex
+                  </h4>
+                  <p class="project__description--para">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Neque accusantium culpa, rerum autem dolores officiis
+                    ratione expedita quis, sit facere, blanditiis accusamus
+                    tenetur corrupti nesciunt esse? Magni laborum voluptatem
+                    sequi nemo ipsum dignissimos, eos, assumenda, atque quod
+                    recusandae sit ducimus?
+                  </p>
+                  <div class="project__description--links">
+                    <a href="#" class="project__description--link">
+                      <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="#" class="project__description--link">
+                      <i class="fa-solid fa-link"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="project__list">
+              <div class="project__wrapper">
+                <img
+                  src="./assets/blinker mockup.png"
+                  class="project__img"
+                  alt="project1"
+                />
+                <div class="project__wrapper--bg"></div>
+                <div class="project__description">
+                  <h3 class="project__description--title">
+                    Example Project Two
+                  </h3>
+                  <h4 class="project__description--sub-title">
+                    HTML, CSS, JavaScript, Vue, Vuex
+                  </h4>
+                  <p class="project__description--para">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Neque accusantium culpa, rerum autem dolores officiis
+                    ratione expedita quis, sit facere, blanditiis accusamus
+                    tenetur corrupti nesciunt esse? Magni laborum voluptatem
+                    sequi nemo ipsum dignissimos, eos, assumenda, atque quod
+                    recusandae sit ducimus?
+                  </p>
+                  <div class="project__description--links">
+                    <a href="#" class="project__description--link">
+                      <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="#" class="project__description--link">
+                      <i class="fa-solid fa-link"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="project__list">
+              <div class="project__wrapper">
+                <img
+                  src="./assets/blinker mockup.png"
+                  class="project__img"
+                  alt="project1"
+                />
+                <div class="project__wrapper--bg"></div>
+                <div class="project__description">
+                  <h3 class="project__description--title">
+                    Example Project Three
+                  </h3>
+                  <h4 class="project__description--sub-title">
+                    HTML, CSS, JavaScript, Vue, Vuex
+                  </h4>
+                  <p class="project__description--para">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Neque accusantium culpa, rerum autem dolores officiis
+                    ratione expedita quis, sit facere, blanditiis accusamus
+                    tenetur corrupti nesciunt esse? Magni laborum voluptatem
+                    sequi nemo ipsum dignissimos, eos, assumenda, atque quod
+                    recusandae sit ducimus?
+                  </p>
+                  <div class="project__description--links">
+                    <a href="#" class="project__description--link">
+                      <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="#" class="project__description--link">
+                      <i class="fa-solid fa-link"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="container">
+        <div class="row footer__row">
+          <figure>
+            <img src="./assets/C.gif" class="footer__logo--img" alt="logo" />
+          </figure>
+          <div class="footer__social--list">
+            <a
+              href="https://github.com/cassiebezick"
+              target="_blank"
+              class="footer__social--link link__hover-effect footerlink__hover-effect--white"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/cassandra-bezick/"
+              target="_blank"
+              class="footer__social--link link__hover-effect footerlink__hover-effect--white"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="#"
+              onclick="toggleModal()"
+              class="footer__social--link link__hover-effect footerlink__hover-effect--white"
+            >
+              Email
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              class="footer__social--link link__hover-effect footerlink__hover-effect--white"
+            >
+              Resume
+            </a>
+          </div>
+          <div class="footer__copyright">Copyright © 2025 Cassie Bezick</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
